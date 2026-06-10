@@ -1,0 +1,337 @@
+// AGRINHO 2026
+// Uso Excessivo de Água nos Campos
+
+let tela = 0;
+let pontos = 0;
+let perguntaAtual = 0;
+
+let img1;
+let img2;
+
+let perguntas = [
+  {
+    pergunta: "O uso excessivo de água pode causar:",
+    alternativas: [
+      "Erosão do solo",
+      "Mais água disponível",
+      "Maior economia",
+      "Menos impacto ambiental"
+    ],
+    correta: 0
+  },
+
+  {
+    pergunta: "Qual tecnologia reduz o desperdício de água?",
+    alternativas: [
+      "Irrigação Inteligente",
+      "Desmatamento",
+      "Queimada",
+      "Uso excessivo de fertilizantes"
+    ],
+    correta: 0
+  },
+
+  {
+    pergunta: "Uma consequência do desperdício de água é:",
+    alternativas: [
+      "Escassez hídrica",
+      "Mais rios",
+      "Maior preservação",
+      "Redução da evaporação"
+    ],
+    correta: 0
+  }
+];
+
+function preload(){
+
+  img1 = loadImage(
+    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+  );
+
+  img2 = loadImage(
+    "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800"
+  );
+
+}
+
+function setup() {
+
+  createCanvas(1000, 700);
+  textAlign(CENTER);
+
+}
+
+function draw() {
+
+  background(235, 245, 235);
+
+  if(tela == 0){
+    telaInicial();
+  }
+
+  if(tela == 1){
+    telaPesquisa();
+  }
+
+  if(tela == 2){
+    telaQuiz();
+  }
+
+  if(tela == 3){
+    telaFinal();
+  }
+
+}
+
+function telaInicial(){
+
+  fill(34,139,34);
+  textSize(38);
+
+  text(
+    "AGRINHO 2026",
+    width/2,
+    80
+  );
+
+  textSize(26);
+
+  text(
+    "Uso Excessivo de Água nos Campos",
+    width/2,
+    130
+  );
+
+  image(img1,250,180,500,280);
+
+  fill(0);
+
+  textSize(20);
+
+  text(
+    "Clique para iniciar",
+    width/2,
+    550
+  );
+
+}
+
+function telaPesquisa(){
+
+  fill(34,139,34);
+
+  textSize(30);
+
+  text(
+    "Pesquisa",
+    width/2,
+    40
+  );
+
+  image(img2,50,90,350,220);
+
+  fill(0);
+
+  textSize(18);
+
+  text(
+    "A agricultura utiliza grande quantidade de água.\n\n" +
+    "Quando ocorre irrigação excessiva, podem surgir diversos problemas:\n\n" +
+    "- Desperdício de recursos hídricos\n" +
+    "- Erosão do solo\n" +
+    "- Contaminação de rios\n" +
+    "- Aumento dos custos de produção\n" +
+    "- Escassez de água para futuras gerações\n\n" +
+    "Tecnologias como sensores de umidade e irrigação inteligente\n" +
+    "ajudam a reduzir o desperdício.",
+    690,
+    250
+  );
+
+  fill(34,139,34);
+
+  rect(380,580,240,60,10);
+
+  fill(255);
+
+  textSize(22);
+
+  text(
+    "Iniciar Quiz",
+    500,
+    618
+  );
+
+}
+
+function telaQuiz(){
+
+  let p = perguntas[perguntaAtual];
+
+  fill(34,139,34);
+
+  textSize(28);
+
+  text(
+    "Quiz",
+    width/2,
+    50
+  );
+
+  fill(0);
+
+  textSize(24);
+
+  text(
+    p.pergunta,
+    width/2,
+    130
+  );
+
+  for(let i=0; i<4; i++){
+
+    fill(100,180,255);
+
+    rect(
+      250,
+      220 + i*90,
+      500,
+      60,
+      10
+    );
+
+    fill(0);
+
+    textSize(20);
+
+    text(
+      p.alternativas[i],
+      width/2,
+      258 + i*90
+    );
+  }
+
+  fill(0);
+
+  textSize(20);
+
+  text(
+    "Pontuação: " + pontos,
+    width/2,
+    640
+  );
+
+}
+
+function telaFinal(){
+
+  background(220,255,220);
+
+  fill(0);
+
+  textSize(32);
+
+  text(
+    "Quiz Finalizado!",
+    width/2,
+    120
+  );
+
+  textSize(24);
+
+  text(
+    "Sua pontuação foi: " +
+    pontos +
+    " de 3",
+    width/2,
+    190
+  );
+
+  fill(34,139,34);
+
+  textSize(26);
+
+  text(
+    "Referências",
+    width/2,
+    290
+  );
+
+  fill(0);
+
+  textSize(18);
+
+  text(
+    "EMBRAPA\n" +
+    "https://www.embrapa.br\n\n" +
+    "Agência Nacional de Águas (ANA)\n" +
+    "https://www.gov.br/ana\n\n" +
+    "FAO\n" +
+    "https://www.fao.org",
+    width/2,
+    420
+  );
+
+}
+
+function mousePressed(){
+
+  if(tela == 0){
+
+    tela = 1;
+
+  }
+
+  else if(tela == 1){
+
+    if(
+      mouseX > 380 &&
+      mouseX < 620 &&
+      mouseY > 580 &&
+      mouseY < 640
+    ){
+
+      tela = 2;
+
+    }
+
+  }
+
+  else if(tela == 2){
+
+    for(let i=0; i<4; i++){
+
+      let x = 250;
+      let y = 220 + i*90;
+
+      if(
+        mouseX > x &&
+        mouseX < x + 500 &&
+        mouseY > y &&
+        mouseY < y + 60
+      ){
+
+        if(i == perguntas[perguntaAtual].correta){
+
+          pontos++;
+
+        }
+
+        perguntaAtual++;
+
+        if(
+          perguntaAtual >= perguntas.length
+        ){
+
+          tela = 3;
+
+        }
+
+      }
+
+    }
+
+  }
+
+}
