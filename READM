@@ -1,0 +1,72 @@
+# Sistema Inteligente de Controle de Irrigação 🌱💧
+
+## 📌 Sobre o projeto
+
+Este projeto propõe uma solução para um problema comum em comunidades rurais: o uso excessivo de água na irrigação das culturas agrícolas. Muitos agricultores irrigam suas plantações sem um controle preciso da umidade do solo, o que gera desperdício de água, aumento de custos com energia e possível impacto negativo na produtividade das lavouras.
+
+A solução consiste no uso de sensores de umidade do solo integrados a um sistema simples (como um aplicativo ou painel) que indica o momento ideal para irrigação.
+
+---
+
+## 🎯 Objetivos
+
+- Reduzir o desperdício de água na agricultura
+- Melhorar o controle hídrico das culturas
+- Aumentar a eficiência da irrigação
+- Diminuir custos com energia elétrica e recursos naturais
+- Promover práticas agrícolas mais sustentáveis
+
+---
+
+## ⚙️ Como funciona
+
+1. Sensores de umidade são instalados no solo da plantação.
+2. Os sensores coletam dados em tempo real sobre o nível de umidade.
+3. Esses dados são enviados para um sistema (aplicativo ou dashboard).
+4. O sistema analisa as informações e indica se a irrigação é necessária ou não.
+5. O agricultor recebe uma recomendação simples: **irrigar ou aguardar**.
+
+---
+
+## 📱 Interface (ideia)
+
+O sistema pode ser implementado como:
+- Aplicativo mobile simples
+- Painel web
+- Sistema com alertas (notificações ou LEDs)
+
+---
+
+## 🌍 Impacto esperado
+
+- Uso mais consciente da água
+- Redução do desperdício hídrico
+- Maior sustentabilidade na produção agrícola
+- Apoio tecnológico para pequenos produtores rurais
+
+---
+
+## 🛠️ Tecnologias possíveis
+
+- Sensores de umidade do solo (hardware)
+- Arduino ou ESP32
+- Aplicativo mobile (Flutter, React Native ou similar)
+- Backend simples (Node.js, Python ou Firebase)
+
+---
+
+## 📌 Status do projeto
+
+Ideia conceitual em fase inicial de desenvolvimento.
+
+---
+
+## 🤝 Contribuição
+
+Sugestões e melhorias são bem-vindas! Este projeto pode evoluir para uma solução real de impacto social e ambiental.
+
+---
+
+## 📄 Licença
+
+Este projeto é de caráter educacional e pode ser adaptado livremente.
